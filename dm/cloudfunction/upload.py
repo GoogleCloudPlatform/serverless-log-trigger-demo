@@ -115,19 +115,19 @@ def upload_source(context_name, project, function, imports, local_path, source_a
                             'volumes': volumes,
                         },
                         { # Creates a bucket if one does not exist.
-                            'name': 'gcr.io/cloud-builders/gsutil',
+                            'name': 'gcr.io/cloud-builders/gcloud',
                             'env': ['CLOUDSDK_CORE_PROJECT={}'.format(project)],
                             'args': [
                                 '-c',
-                                'gsutil mb {} || true'.format(bucket_name)
+                                'gcloud storage buckets create {} || true'.format(bucket_name)
                             ],
                             'entrypoint': '/bin/bash'
                         },
                         { # Uploads the ZIP to the bucket.
-                            'name': 'gcr.io/cloud-builders/gsutil',
+                            'name': 'gcr.io/cloud-builders/gcloud',
                             'env': ['CLOUDSDK_CORE_PROJECT={}'.format(project)],
                             'args': [
-                                'cp',
+                                'storage', 'cp',
                                 volume_archive_path, source_archive_url
                             ],
                             'volumes': deepcopy(volumes)
